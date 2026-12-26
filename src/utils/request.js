@@ -179,7 +179,14 @@ const blobToBuffer = (blob) => {
   })
 }
 
-const fetchData = (url, { timeout = 15000, ...options }) => {
+const fetchData = (url, { timeout = 15000, params, ...options }) => {
+  if (params && typeof params === 'object') {
+    const query = Object.keys(params)
+      .filter((key) => params[key] !== undefined && params[key] !== null)
+      .map((key) => `${encodeURIComponent(key)}=${encodeURIComponent(String(params[key]))}`)
+      .join('&')
+    if (query) url += (url.includes('?') ? '&' : '?') + query
+  }
   console.log('---start---', url.replace(/([?&](?:api_key|key|token)=)[^&]+/gi, '$1***'))
 
   const controller = new global.AbortController()
