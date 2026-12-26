@@ -1,0 +1,41 @@
+name: Build Hybrid APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - hybrid2612
+
+jobs:
+  android:
+    name: Android
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Setup Env
+        uses: ./.github/actions/setup
+
+      - name: Build release APK
+        env:
+          DISABLE_SVG: 1
+        shell: bash
+        run: |
+          cd android
+          sed -i '/^org.gradle.java.home=/d' gradle.properties
+          echo "${{ secrets.HYBRID_KEYSTORE_BASE64 }}" | base64 --decode > app/${{ secrets.HYBRID_KEYSTORE_FILE }}
+          chmod +x ./gradlew
+          ./gradlew assembleRelease \
+            -PMYAPP_UPLOAD_STORE_FILE="${{ secrets.HYBRID_KEYSTORE_FILE }}" \
+            -PMYAPP_UPLOAD_KEY_ALIAS="${{ secrets.HYBRID_KEY_ALIAS }}" \
+            -PMYAPP_UPLOAD_STORE_PASSWORD="${{ secrets.HYBRID_KEYSTORE_PASSWORD }}" \
+            -PMYAPP_UPLOAD_KEY_PASSWORD="${{ secrets.HYBRID_KEY_PASSWORD }}"
+          rm -f app/${{ secrets.HYBRID_KEYSTORE_FILE }}
+          ls -la app/build/outputs/apk/release/
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: lx-hybrid-apk
+          path: android/app/build/outputs/apk/release/*.apk
