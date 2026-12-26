@@ -136,7 +136,10 @@ export const getMusicUrl = async ({
     }
   }
 
-  const targetQuality = quality ?? getPlayQuality(preferredQuality, currentMusicInfo);
+  // 汽水内置音源默认直接请求最高可用档（母带/无损），其它平台仍沿用设置的播放音质
+  const effectivePreferredQuality: LX.Quality =
+    currentMusicInfo.source === 'qs' ? 'master' : preferredQuality;
+  const targetQuality = quality ?? getPlayQuality(effectivePreferredQuality, currentMusicInfo);
 
   const cachedUrl = await getStoreMusicUrl(currentMusicInfo, targetQuality)
   if (cachedUrl && !isRefresh) return resolveFinalMusicUrl(cachedUrl, currentMusicInfo)
