@@ -1,0 +1,37 @@
+name: Build APK 26.12.28 (wyfix)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  android:
+    name: Android
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Setup env
+        uses: ./.github/actions/setup
+
+      - name: Build release APK with temp keystore
+        env:
+          DISABLE_SVG: 1
+        shell: bash
+        run: |
+          cd android
+          keytool -genkeypair -keystore app/temp-release.keystore -alias lxtemp -keyalg RSA -keysize 2048 -validity 10000 -storepass lxtemp123 -keypass lxtemp123 -dname "CN=LX Temp, C=CN"
+          chmod +x ./gradlew
+          ./gradlew assembleRelease \
+            -PMYAPP_UPLOAD_STORE_FILE='temp-release.keystore' \
+            -PMYAPP_UPLOAD_KEY_ALIAS='lxtemp' \
+            -PMYAPP_UPLOAD_STORE_PASSWORD='lxtemp123' \
+            -PMYAPP_UPLOAD_KEY_PASSWORD='lxtemp123'
+          rm -f app/temp-release.keystore
+          ls -la app/build/outputs/apk/release/
+
+      - name: Upload APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: lx-walnut-wyfix-v26.12.28-apks
+          path: android/app/build/outputs/apk/release/*.apk

@@ -1,0 +1,136 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+.idea/
+*.iml
+
+# Node / JS toolchain
+node_modules/
+.npm/
+.yarn/
+*.tsbuildinfo
+npm-debug.log*
+yarn-error.log*
+yarn-debug.log*
+
+# Native build output
+build/
+.gradle/
+.cxx/
+buck-out/
+.buckd/
+*.hprof
+
+# React Native bundle artifacts
+*.jsbundle
+/index.android.bundle
+/res/
+android/app/src/main/assets/*.bundle
+android/app/src/main/assets/index.android.*
+android/app/src/main/res/drawable-*/node_modules_*
+android/app/src/main/res/drawable-*/src_*
+android/app/src/main/res/drawable-*/publish_*
+
+# Local config, signing keys, secrets
+local.properties
+keystore.properties
+gradle-local.properties
+android/gradle-local.properties
+*.jks
+*.keystore
+!debug.keystore
+!android/app/debug.keystore
+*.env
+.env*
+!.env.example
+*.p12
+*.pem
+
+# Packaging output
+*.zip
+*.apk
+*.aab
+*.ipa
+*.exe
+
+# Logs and crash dumps
+*.log
+hs_err_pid*.log
+replay_pid*.log
+
+# Local backups and temporary files
+*.bak
+*.orig
+*.rej
+/.tmp*/
+/.tmp*.bundle
+/*backup*/
+/tmp-*
+/scripts/tmp-*
+/*.tmp
+
+# AI agent directories
+/.agnes/
+/.mimocode/
+/.codegraph/
+/.claude/
+/.cursor/
+/.codebuddy/
+/.workbuddy*/
+/.trae/
+/.agents/
+
+# Local-only notes and files
+/doc/
+/docs/
+/AGENTS.md
+/build.bat
+/scripts/android/
+/proto/
+
+# Third-party music source plugins
+/lx-yuningxi-pro*.js
+
+# Nested reference repos
+/bili-music/
+
+# Ruby / CocoaPods
+/ios/Pods/
+/vendor/bundle/
+.bundle/
+
+# Coverage
+/coverage
+
+# Publish assets: whitelist
+publish/*
+!publish/announcement.json
+!publish/version.json
+!publish/changeLog.md
+!publish/index.js
+!publish/utils/
+!publish/utils/**
+!publish/images/
+!publish/images/**
+
+# Local knowledge-graph output
+graphify-out/
+
+# Local preview and temporary artifacts
+/preview/
+/crop_*.png
+/.tmp*.js
+# Local-only dev notes / tool dumps
+/lx-x开发文档.md
+/mcp-tools.json
+
+# Local editor / formatting configs
+/.editorconfig
+/.prettierrc.js
+/.prettierignore
+/.ncurc.js
+/.vscode/
+/app.json
