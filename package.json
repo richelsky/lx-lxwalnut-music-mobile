@@ -32,21 +32,20 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/WalnutBai/lx-lxwalnut-music-mobile.git"
+    "url": "git+https://github.com/richelsky/lx-lxwalnut-music-mobile.git"
   },
   "keywords": [
     "music-player",
     "react-native-app"
   ],
   "author": {
-    "name": "WalnutBai",
-    "email": "WalnutHyper@foxmail.com"
+    "name": "richelsky"
   },
   "license": "Apache-2.0",
   "bugs": {
-    "url": "https://github.com/WalnutBai/lx-lxwalnut-music-mobile/issues"
+    "url": "https://github.com/richelsky/lx-lxwalnut-music-mobile/issues"
   },
-  "homepage": "https://github.com/WalnutBai/lx-lxwalnut-music-mobile#readme",
+  "homepage": "https://github.com/richelsky/lx-lxwalnut-music-mobile#readme",
   "dependencies": {
     "@craftzdog/react-native-buffer": "^6.0.5",
     "@d11/react-native-fast-image": "^8.13.0",
