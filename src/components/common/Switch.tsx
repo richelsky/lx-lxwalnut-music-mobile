@@ -1,7 +1,7 @@
 import { memo, useEffect, useRef } from 'react'
 
-import { Pressable, StyleSheet, View } from 'react-native'
-import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
+import { Pressable, StyleSheet } from 'react-native'
+import Animated, { interpolateColor, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 
 import { useTheme } from '@/store/theme/hook'
 
@@ -34,6 +34,9 @@ export default memo(({ value, onChange, disabled = false }: SwitchProps) => {
   const thumbStyle = useAnimatedStyle(() => ({
     transform: [{ translateX: progress.value * (TRACK_WIDTH - THUMB_SIZE - THUMB_MARGIN * 2) }],
   }))
+  const trackStyle = useAnimatedStyle(() => ({
+    backgroundColor: interpolateColor(progress.value, [0, 1], [theme['c-400'], theme['c-primary']]),
+  }))
 
   return (
     <Pressable
@@ -46,14 +49,16 @@ export default memo(({ value, onChange, disabled = false }: SwitchProps) => {
       style={{ opacity: disabled ? 0.4 : 1 }}
       hitSlop={6}
     >
-      <View
-        style={{
-          width: TRACK_WIDTH,
-          height: TRACK_HEIGHT,
-          borderRadius: TRACK_HEIGHT / 2,
-          backgroundColor: theme['c-400'],
-          justifyContent: 'center',
-        }}
+      <Animated.View
+        style={[
+          {
+            width: TRACK_WIDTH,
+            height: TRACK_HEIGHT,
+            borderRadius: TRACK_HEIGHT / 2,
+            justifyContent: 'center',
+          },
+          trackStyle,
+        ]}
       >
         <Animated.View
           style={[
@@ -69,7 +74,7 @@ export default memo(({ value, onChange, disabled = false }: SwitchProps) => {
             thumbStyle,
           ]}
         />
-      </View>
+      </Animated.View>
     </Pressable>
   )
 })

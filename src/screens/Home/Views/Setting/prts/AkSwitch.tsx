@@ -1,6 +1,7 @@
 import { memo, useEffect, useRef } from 'react'
-import { Pressable, StyleSheet, View } from 'react-native'
+import { Pressable, StyleSheet } from 'react-native'
 import Animated, {
+  interpolateColor,
   ReduceMotion,
   useAnimatedStyle,
   useSharedValue,
@@ -48,6 +49,9 @@ export default memo(({ value, onChange, disabled = false, size = 'md' }: AkSwitc
   const knobStyle = useAnimatedStyle(() => ({
     transform: [{ translateX: progress.value * travel }],
   }))
+  const trackStyle = useAnimatedStyle(() => ({
+    backgroundColor: interpolateColor(progress.value, [0, 1], [ak.switchOff, ak.accent]),
+  }))
 
   return (
     <Pressable
@@ -59,15 +63,18 @@ export default memo(({ value, onChange, disabled = false, size = 'md' }: AkSwitc
       hitSlop={s(8)}
       accessibilityRole="switch"
       accessibilityState={{ checked: value, disabled }}
+      style={{ opacity: disabled ? 0.45 : 1 }}
     >
-      <View
-        style={{
-          width: trackW,
-          height: trackH,
-          borderRadius: trackH / 2,
-          backgroundColor: ak.switchOff,
-          justifyContent: 'center',
-        }}
+      <Animated.View
+        style={[
+          {
+            width: trackW,
+            height: trackH,
+            borderRadius: trackH / 2,
+            justifyContent: 'center',
+          },
+          trackStyle,
+        ]}
       >
         <Animated.View
           style={[
@@ -83,7 +90,7 @@ export default memo(({ value, onChange, disabled = false, size = 'md' }: AkSwitc
             knobStyle,
           ]}
         />
-      </View>
+      </Animated.View>
     </Pressable>
   )
 })
