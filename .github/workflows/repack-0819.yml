@@ -1,0 +1,58 @@
+name: Repack 26.08.19 APK (wy search fix)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  repack:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Download official v26.08.19 arm64 APK
+        shell: bash
+        run: |
+          curl -sL -o orig.apk "https://github.com/WalnutBai/lx-lxwalnut-music-mobile/releases/download/v26.08.19/lx-lxwalnut-music-mobile-v26.08.19-arm64-v8a.apk"
+          sha256sum orig.apk
+          ls -la orig.apk
+
+      - name: Replace Hermes bundle with patched one
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import zipfile
+          src = 'orig.apk'
+          dst = 'patched-unsigned.apk'
+          zin = zipfile.ZipFile(src)
+          zout = zipfile.ZipFile(dst, 'w')
+          for it in zin.infolist():
+              data = zin.read(it.filename)
+              if it.filename == 'assets/index.android.bundle':
+                  data = open('wyfix/patched-0819.hbc', 'rb').read()
+              zi = zipfile.ZipInfo(it.filename, date_time=it.date_time)
+              zi.compress_type = it.compress_type
+              zi.external_attr = it.external_attr
+              zi.internal_attr = it.internal_attr
+              zi.create_system = it.create_system
+              zout.writestr(zi, data)
+          zout.close()
+          print('replaced bundle ok')
+          PY
+
+      - name: Zipalign and sign
+        shell: bash
+        run: |
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          echo "build-tools: $BT"
+          "$BT/zipalign" -p -f 4 patched-unsigned.apk aligned.apk
+          keytool -genkeypair -keystore ks.jks -alias wxfix -keyalg RSA -keysize 2048 -validity 10000 -storepass wxfix1234 -keypass wxfix1234 -dname "CN=WX Fix, C=CN"
+          "$BT/apksigner" sign --ks ks.jks --ks-pass pass:wxfix1234 --key-pass pass:wxfix1234 --out signed-0819.apk aligned.apk
+          "$BT/apksigner" verify --verbose --print-certs signed-0819.apk | head -12
+          ls -la signed-0819.apk
+
+      - name: Upload signed APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: lx-0819-wyfix-signed
+          path: signed-0819.apk

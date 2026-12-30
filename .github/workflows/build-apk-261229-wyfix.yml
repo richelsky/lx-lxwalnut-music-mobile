@@ -1,0 +1,43 @@
+name: Build APK 26.12.29 (wyfix)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  android:
+    name: Android
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Setup env
+        uses: ./.github/actions/setup
+
+      - name: Build release APK (fixed keystore)
+        env:
+          DISABLE_SVG: 1
+        shell: bash
+        run: |
+          cd android
+          echo "${{ secrets.LX_KEYSTORE_BASE64 }}" | base64 -d > app/lxfix.p12
+          chmod +x ./gradlew
+          ./gradlew assembleRelease \
+            -PMYAPP_UPLOAD_STORE_FILE='lxfix.p12' \
+            -PMYAPP_UPLOAD_KEY_ALIAS='${{ secrets.LX_KEY_ALIAS }}' \
+            -PMYAPP_UPLOAD_STORE_PASSWORD='${{ secrets.LX_KEYSTORE_PASSWORD }}' \
+            -PMYAPP_UPLOAD_KEY_PASSWORD='${{ secrets.LX_KEY_PASSWORD }}'
+          rm -f app/lxfix.p12
+          ls -la app/build/outputs/apk/release/
+
+      - name: Verify APK signature
+        shell: bash
+        run: |
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$BT/apksigner" verify --print-certs android/app/build/outputs/apk/release/lx-lxwalnut-music-mobile-v26.12.29-arm64-v8a.apk | head -8
+
+      - name: Upload APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: lx-walnut-wyfix-v26.12.29-apks
+          path: android/app/build/outputs/apk/release/*.apk

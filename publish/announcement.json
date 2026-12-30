@@ -1,0 +1,7 @@
+{
+  "announcementId": "261229-wyfix",
+  "title": "26.12.29 wyfix 更新说明",
+  "content": [
+    "## 26.12.29 wyfix\n\n- 网易云搜索：优先新接口 /api/search/song/page（匿名/登录均可用），失败自动回退旧接口与 cloudsearch\n- 合并上游 26.12.29：WebDAV 同步冲突逐项提交、冷启动不同步与写回丢失修复、Cookie 保存修复等\n- 固定签名构建，后续版本可直接覆盖升级"
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "version": "26.12.29",
+  "desc": "## 26.12.29 wyfix\n\n- 网易云搜索改为优先走新接口 /api/search/song/page（匿名/登录都可用，baseInfo 直出），失败再回退 list/page 与 cloudsearch\n- 合并上游 26.12.29：WebDAV 同步冲突逐项提交、冷启动不同步与写回丢失修复、Cookie 保存修复等\n- 固定签名构建，后续版本可直接覆盖升级",
+  "history": []
+}
